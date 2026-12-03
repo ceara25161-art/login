@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Administrativo — Escola do Futuro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-efg: #1B7E3C;
+      --verde-hover: #145E2D;
+      --azul-efg: #00529B;
+      --azul-claro: #0072CE;
+      --fundo-pagina: #F4F6F8;
+      --branco: #FFFFFF;
+      --texto: #333333;
+      --texto-suave: #6C757D;
+      --borda: #DEE2E6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: var(--fundo-pagina);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra Institucional Superior */
+    .top-bar {
+      background-color: var(--verde-efg);
+      color: var(--branco);
+      padding: 8px 5%;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--branco);
+      padding: 16px 5%;
+      border-bottom: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--verde-efg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--azul-efg);
+      font-size: 16px;
+    }
+
+    .logo-text {
+      color: var(--azul-efg);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.1;
+    }
+
+    /* Área Central do Login */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-card {
+      background: var(--branco);
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--azul-efg);
+    }
+
+    .badge-admin {
+      display: inline-block;
+      background-color: var(--azul-claro);
+      color: var(--branco);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: var(--azul-efg);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--texto-suave);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--borda);
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--azul-efg);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    .form-options a {
+      color: var(--azul-claro);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 46px;
+      background-color: var(--verde-efg);
+      color: var(--branco);
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--verde-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>PORTAL ADMINISTRATIVO — EFG</span>
+    <span>SIGA — SISTEMA DE GESTÃO ACADÊMICA</span>
+  </div>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-circle">EF</div>
+      <div class="logo-text">ESCOLA DO<br>FUTURO</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="login-card">
+      <span class="badge-admin">Acesso Restrito</span>
+      <h1>Entrar no Sistema</h1>
+      <p class="subtitle">Informe suas credenciais administrativas para gerenciar alunos e turmas.</p>
+
+      <form action="cadastro-aluno.html">
+        <div class="form-group">
+          <label for="usuario">E-mail Institucional ou CPF</label>
+          <input type="text" id="usuario" placeholder="ex: admin@efg.org.br" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Digite sua senha" required>
+        </div>
+
+        <div class="form-options">
+          <label style="display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 400;">
+            <input type="checkbox" style="width: auto; height: auto;"> Manter conectado
+          </label>
+          <a href="#">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Acessar Painel</button>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>
